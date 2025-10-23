@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@font-face {
+	font-family: 'InterMeduim';
+	src: url('./lib/assets/fonts/Inter_18pt-Medium.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@theme {
+	--color-light-grey: #f4f7fc;
+	--color-light-blue: #d9e6fd;
+	--color-white: #fff;
+	--color-dark-blue: #0358f1;
+	--color-dark-brown: #9a5b36;
+	--color-dark-lemon: #a08f23;
+	--color-dark-green: #297a32;
+	--color-dark-red: #c73434;
+	--color-dark-purple: #4d5bc5;
+}
+
+@theme {
+	--font-sans: 'InterMeduim', cursive;
+}
+
+@layer utilities {
+	/* Hide scrollbar for Chrome, Safari and Opera */
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+
+	/* Hide scrollbar for IE, Edge and Firefox */
+	.no-scrollbar {
+		-ms-overflow-style: none; /* IE and Edge */
+		scrollbar-width: none; /* Firefox */
+	}
+}
