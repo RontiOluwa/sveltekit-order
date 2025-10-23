@@ -2,7 +2,6 @@
 	import Header from '$lib/components/layout/Header.svelte';
 	import Sidebar from '$lib/components/layout/Sidebar.svelte';
 	import Category from '$lib/components/layout/Category.svelte';
-	// import Card from '$lib/components/layout/Card.svelte';
 	import { categoryStore } from '$lib/stores/categoryStore';
 	import { productsStore } from '$lib/stores/productStore';
 	import Card from '$lib/components/card/Card.svelte';
@@ -10,7 +9,7 @@
 	import { BREAKPOINTS } from '$lib/utils/constants';
 	import { onMount } from 'svelte';
 
-	let activeTab: Number = $state(0);
+	let activeTab: number = $state(0);
 	let isOpen = $state(false);
 	let displayItems = $derived.by(() => {
 		if (activeTab === 0) {
@@ -19,7 +18,7 @@
 		return $productsStore.filter((item) => item.category === activeTab);
 	});
 
-	const updateActiveTab = (tab: Number) => {
+	const updateActiveTab = (tab: number) => {
 		activeTab = tab;
 	};
 

@@ -15,7 +15,7 @@
 
 	const bgColor = getBackgroundColor(item.id);
 
-	const isProduct = (item: any): item is Product => {
+	const isProduct = (item: Product): item is Product => {
 		return 'category' in item && item.category !== undefined;
 	};
 

@@ -117,7 +117,7 @@ const products: Product[] = [
 
     },
     {
-        id: 7,
+        id: 12,
         image: iceCoffee,
         name: "Ice Coffee",
         cost: 4.7,

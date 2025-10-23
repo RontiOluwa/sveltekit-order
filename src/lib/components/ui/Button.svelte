@@ -23,7 +23,7 @@
 					? 'bg-(--color-light-blue)'
 					: ''
 	} ${dynamic_class !== undefined && dynamic_class} text-sm`}
-	onclick={() => action}
+	onclick={action}
 >
 	<FontAwesomeIcon {icon} size="sm" />
 	{#if text}
