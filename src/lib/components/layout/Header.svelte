@@ -17,7 +17,13 @@
 			bg="grey"
 			dynamic_class="hidden lg:block"
 		/>
-		<span onclick={handleSideBar} role="button" tabindex="0">
+		<span
+			onclick={handleSideBar}
+			role="button"
+			tabindex="0"
+			aria-label={`Close Sidebar`}
+			onkeydown={(e) => e.key === 'Enter' && handleSideBar()}
+		>
 			<Button
 				width="size-[30px]"
 				icon={faBars}
@@ -27,7 +33,7 @@
 		</span>
 	</div>
 	<div class="hidden w-full justify-items-center lg:block lg:w-1/3">
-		<img src={logo} alt="" />
+		<img src={logo} alt="" loading="lazy" />
 	</div>
 	<div class="flex w-full justify-items-end text-center lg:w-1/3">
 		<div class="flex size-full space-x-4 lg:justify-end">

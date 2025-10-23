@@ -4,7 +4,7 @@ import cake from '$lib/assets/icon/cake-slice.png';
 import flame from '$lib/assets/icon/flame.png';
 import sun from '$lib/assets/icon/sun.png';
 
-import type { Category } from '$lib/types/category'
+import type { Category } from '$lib/types/index'
 
 const category: Category[] = [
     {

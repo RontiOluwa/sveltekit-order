@@ -2,25 +2,29 @@
 	import Header from '$lib/components/layout/Header.svelte';
 	import Sidebar from '$lib/components/layout/Sidebar.svelte';
 	import Category from '$lib/components/layout/Category.svelte';
-	import Card from '$lib/components/layout/Card.svelte';
+	// import Card from '$lib/components/layout/Card.svelte';
 	import { categoryStore } from '$lib/stores/categoryStore';
 	import { productsStore } from '$lib/stores/productStore';
+	import Card from '$lib/components/card/Card.svelte';
 	import Footer from '$lib/components/layout/Footer.svelte';
+	import { BREAKPOINTS } from '$lib/utils/constants';
 	import { onMount } from 'svelte';
 
 	let activeTab: Number = $state(0);
 	let isOpen = $state(false);
-	let displayItems = $derived(
-		activeTab === 0
-			? Object.values($productsStore).flat()
-			: $productsStore.filter((item) => item.category === activeTab)
-	);
+	let displayItems = $derived.by(() => {
+		if (activeTab === 0) {
+			return $productsStore;
+		}
+		return $productsStore.filter((item) => item.category === activeTab);
+	});
+
 	const updateActiveTab = (tab: Number) => {
 		activeTab = tab;
 	};
 
 	onMount(() => {
-		const isLargeScreen = window.matchMedia('(min-width: 1024px)');
+		const isLargeScreen = window.matchMedia(`(min-width: ${BREAKPOINTS.LARGE}px)`);
 		const handleScreenChange = (e) => {
 			if (e.matches) {
 				isOpen = false;
@@ -44,7 +48,7 @@
 					class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
 				>
 					{#if activeTab == 0}
-						{#each $categoryStore as item}
+						{#each $categoryStore as item (item.id)}
 							<Card {item} cardAction={updateActiveTab} />
 						{/each}
 					{/if}

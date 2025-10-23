@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store';
-import category from '$lib/mock-data/category'
-import type { Category } from '$lib/types/category';
+import category from '$lib/data/category'
+import type { Category } from '$lib/types/index';
 
 const createCategoryStore = () => {
     const { subscribe, set } = writable<Category[]>(category);

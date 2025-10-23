@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
-	import type { Button } from '$lib/types/button';
+	import type { Button } from '$lib/types/index';
 	let {
 		text = '',
 		color = '',
@@ -9,8 +9,8 @@
 		width = 'w-auto',
 		rounded = 'rounded-lg',
 		bg = '',
-		action
-	}: Button = $props();
+		action = () => {}
+	}: Button & { action?: () => void } = $props();
 </script>
 
 <button

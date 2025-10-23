@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import type { Cart } from '$lib/types/carts';
+import type { Cart } from '$lib/types/index';
 
 // Initial data
 const initial: Cart[] = [
@@ -22,11 +22,17 @@ const createCartStore = () => {
         // Update an existing user
         updateOrder: (id: number) => {
             update(orders => {
-                return orders
-                    .map(orders =>
-                        orders.id === id ? { ...orders, quantity: orders.quantity + 1, total: (orders.quantity + 1) * orders.price } : orders
-                    )
-                    .filter(item => item.quantity > 0);
+                const index = orders.findIndex(o => o.id === id);
+                if (index === -1) return orders;
+
+                const updated = [...orders];
+                const order = updated[index];
+                updated[index] = {
+                    ...order,
+                    quantity: order.quantity + 1,
+                    total: (order.quantity + 1) * order.price
+                };
+                return updated;
             });
         },
 

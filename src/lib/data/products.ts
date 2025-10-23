@@ -8,7 +8,7 @@ import iceCoffee from '$lib/assets/products/ice_coffee.jpg';
 import caramelCroquant from '$lib/assets/products/caremel-croquant.jpg';
 
 // Import Types
-import type { Product } from '$lib/types/products'
+import type { Product } from '$lib/types/index'
 
 const products: Product[] = [
     // List of Breakfast

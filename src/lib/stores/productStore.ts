@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store';
-import products from '$lib/mock-data/getProduct'
-import type { Product } from '$lib/types/products';
+import products from '$lib/data/products'
+import type { Product } from '$lib/types/index';
 
 const createProductStore = () => {
     const { subscribe, set } = writable<Product[]>(products);
